@@ -74,7 +74,7 @@ export class ProductPage {
     readonly upsellsOption: Locator;
     readonly upsellsSelected: Locator;
     readonly upsellsRemove: Locator;
-    
+
     readonly selectCrossSells: Locator;
     readonly crossSellsOption: Locator;
     readonly crossSellSelected: Locator;
@@ -82,7 +82,27 @@ export class ProductPage {
     //Attributes
     readonly attributesTab: Locator;
     readonly attributesPanel: Locator;
-     
+    readonly addNewAttribute: Locator;
+    readonly addExistingAttribute: Locator;
+    readonly saveAttributes: Locator;
+    readonly addNewAttributeRow: Locator;
+    readonly attributeName: Locator;
+    readonly attributeValues: Locator;
+    readonly visibleOnProductPage: Locator;
+    readonly removeAttribute: Locator;
+    readonly savedAttributeName: Locator;
+    readonly expandAllAttributes: Locator;
+    readonly closeAllAttributes: Locator;
+    //advanced 
+    // Advanced
+    readonly advancedTab: Locator;
+    readonly advancedPanel: Locator;
+    readonly purchaseNote: Locator;
+    readonly menuOrder: Locator;
+    readonly enableReviews: Locator;
+    readonly availableForPOS: Locator;
+
+
 
     constructor(page: Page) {
         this.page = page;
@@ -112,15 +132,6 @@ export class ProductPage {
         this.productTagsToggle = this.getPanelToggle('#tagsdiv-product_tag');
         this.productImageToggle = this.getPanelToggle('#postimagediv');
         this.productGalleryToggle = this.getPanelToggle('#woocommerce-product-images');
-
-        // this.productDataToggle = page.locator("//div[@id='woocommerce-product-data']").getByRole('button', { name: 'Show or hide panel' });
-        // this.productShortDescriptionToggle = page.locator('#postexcerpt').getByRole('button', { name: 'Show or hide panel' });
-        // this.publichToggle = page.locator('#submitdiv').getByRole('button', { name: 'Show or hide panel' });
-        // this.brandsToggle = page.locator('#product_branddiv').getByRole('button', { name: 'Show or hide panel' });
-        // this.productCategoriesToggle = page.locator('#product_catdiv').getByRole('button', { name: 'Show or hide panel' });
-        // this.productTagsToggle = page.locator('#tagsdiv-product_tag').getByRole('button', { name: 'Show or hide panel' });
-        // this.productImageToggle = page.locator('#postimagediv').getByRole('button', { name: 'Show or hide panel' });
-        // this.productGalleryToggle = page.locator('#woocommerce-product-images').getByRole('button', { name: 'Show or hide panel' });
 
         // Product type
         this.productType = page.locator("#product-type");
@@ -160,45 +171,67 @@ export class ProductPage {
         this.crossSells = page.locator('#crosssell_ids');
         this.upsellsSearch = page.locator('#upsell_ids + span.select2-container input.select2-search__field');
         this.crossSellsSearch = page.locator('#crosssell_ids + span.select2-container input.select2-search__field');
+        this.visibleOnProductPage = page.locator(
+            '#product_attributes input.woocommerce_attribute_visible_on_product_page'
+        );
 
         this.selectUpsells = page.locator('#select2-upsell_ids-results');
 
-// Find product option without hardcoding product ID
-this.upsellsOption = this.selectUpsells
-    .getByRole('option')
-    .filter({ hasText: /^\(#\d+\)$/ });
+        // Find product option without hardcoding product ID
+        this.upsellsOption = this.selectUpsells
+            .locator('li.select2-results__option')
+            .filter({ hasText: /^\(#\d+\)$/ });
 
-this.upsellsSelected = page
-    .locator('#upsell_ids')
-    .locator('xpath=following-sibling::span')
-    .locator('.select2-selection__choice');
 
-this.upsellsRemove = this.upsellsSelected.locator(
-    '.select2-selection__choice__remove'
-);
+        this.upsellsSelected = page
+            .locator('#upsell_ids')
+            .locator('xpath=following-sibling::span')
+            .locator('.select2-selection__choice');
+
+        this.upsellsRemove = this.upsellsSelected.locator(
+            '.select2-selection__choice__remove'
+        );
 
         this.selectCrossSells = page.locator('#select2-crosssell_ids-results');
 
-// Find product option without hardcoding product ID
-this.crossSellsOption = this.selectCrossSells
-    .getByRole('option')
-    .filter({ hasText: /^\(#\d+\)$/ });
+        // Find product option without hardcoding product ID
+        this.crossSellsOption = this.selectCrossSells
+            .locator('li.select2-results__option')
+            .filter({ hasText: /^\(#\d+\)$/ });
 
-this.crossSellSelected = page
-    .locator('#crosssell_ids')
-    .locator('xpath=following-sibling::span')
-    .locator('.select2-selection__choice');
 
-this.crossSellSRemove = this.crossSellSelected.locator(
-    '.select2-selection__choice__remove'
-);
-        //Attributesƒ
+        this.crossSellSelected = page
+            .locator('#crosssell_ids')
+            .locator('xpath=following-sibling::span')
+            .locator('.select2-selection__choice');
+
+        this.crossSellSRemove = this.crossSellSelected.locator(
+            '.select2-selection__choice__remove'
+        );
+        //Attributes
         this.attributesTab = page.locator('.attribute_tab a');
         this.attributesPanel = page.locator('#product_attributes');
+        this.addNewAttribute = page.locator('#product_attributes button.add_custom_attribute');
+        this.addExistingAttribute = page.locator('#product_attributes select.wc-attribute-search');
+        this.saveAttributes = page.locator('#product_attributes button.save_attributes');
+        this.addNewAttributeRow = page.locator('#product_attributes .woocommerce_attribute');
+        this.attributeName = page.locator('#product_attributes input[name^="attribute_names["]');
+        this.attributeValues = page.locator('#product_attributes textarea[name^="attribute_values["]');
+        this.removeAttribute = page.locator('#product_attributes a.remove_row.delete');
+        this.savedAttributeName = page.locator('#product_attributes strong.attribute_name');
+        this.expandAllAttributes = page.locator('#product_attributes a.expand_all').first();
+        this.closeAllAttributes = page.locator('#product_attributes a.close_all').first();
+        // Advanced
+        this.purchaseNote = page.locator('#advanced_product_data textarea[name="_purchase_note"]');
+        this.menuOrder = page.locator('#advanced_product_data input[name="menu_order"]');
+        this.advancedTab = page.locator(
+    'ul.product_data_tabs a[href="#advanced_product_data"]');
 
-
-
-
+        this.advancedPanel = page.locator(
+            '#advanced_product_data'
+        );
+        this.enableReviews = page.locator('#advanced_product_data input#comment_status');
+        this.availableForPOS = page.locator('#advanced_product_data input#_visible_in_pos');
 
     }
     private getPanelToggle(selector: string): Locator {
